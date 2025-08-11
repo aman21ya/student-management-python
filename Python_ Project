@@ -1,0 +1,48 @@
+class Student:
+    def __init__(self, Name, Surname, Roll_no, STD):
+        self.Name = Name
+        self.Surname = Surname
+        self.Roll_no = Roll_no
+        self.STD = STD
+
+class StudentWithCourse(Student):
+    def __init__(self, Name, Surname, Roll_no, STD, Course):
+        super().__init__(Name, Surname, Roll_no, STD)
+        self.Course = Course
+
+    def full_detail_student(self):
+        return f"Student Name: {self.Name} {self.Surname}, Roll No: {self.Roll_no}, STD: {self.STD}"    
+
+
+#list of students 
+
+students = [
+    Student("Ananya", "Sharma", 101, "12th"),
+    Student("Rohit", "Verma", 102, "11th"),
+    Student("Meera", "Kapoor", 103, "10th"),
+    Student("Vikas", "Singh", 104, "12th"),
+    StudentWithCourse("Priya", "Nair", 105, "10th", "Business Management"),
+    StudentWithCourse("Arjun", "Patel", 106, "11th", "Web Development"),
+    StudentWithCourse("Sneha", "Rathore", 107, "11th", "Digital Marketing"),
+    StudentWithCourse("Deepak", "Choudhary", 108, "12th", "Robotics"),
+    StudentWithCourse("Kavita", "Joshi", 109, "10th", "Hotel Management"),
+    StudentWithCourse("Manish", "Mishra", 110, "11th", "Animation and VFX")
+]
+
+
+# Ask user for roll number
+roll_number_input = int(input("Enter roll number: "))
+
+# Search for and display matching student
+found = False
+for studen in students:
+    if studen.Roll_no == roll_number_input:
+        print(studen.full_detail_student())
+        # If student has extra details (Course), show them
+        if isinstance(studen, StudentWithCourse):
+            print("Course:", studen.Course)
+        found = True
+        
+        
+if not found:   
+ print("Student not found with that roll number.")
